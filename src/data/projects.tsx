@@ -1,5 +1,6 @@
 import Image1 from '../assets/portofolio_1.png'
 import Image2 from '../assets/portofolio_2.png'
+import Image3 from '../assets/portofolio_3.png'
 
 export const projects = [
   {
@@ -40,6 +41,20 @@ export const projects = [
       "Vite",
       "TS",
       "Tailwind",
+    ],
+    demo: "#",
+  },
+  {
+    id: 3,
+    title: "Wakaf Majoris",
+    description:
+      "This website is a digital crowdfunding platform designed to facilitate public contributions through two main financial instruments: fiat currency (Rupiah) and Sharia shares. Managed professionally by Majoris Asset Management, the platform aims to provide a secure, transparent, and seamless experience for donors who want to turn their investments into lasting social impact.",
+    image: Image3,
+    stack: [
+      "Vite",
+      "TS",
+      "Tailwind",
+      "Framer Motion"
     ],
     demo: "#",
   },

@@ -7,6 +7,13 @@ import { SectionTitle } from "../shared/SectionTitle";
 import { ProjectCard } from "./ProjectCard";
 
 export const Projects = () => {
+  // Membagi project menjadi grup berisi 3 item
+  const projectGroups = [];
+
+  for (let i = 0; i < projects.length; i += 3) {
+    projectGroups.push(projects.slice(i, i + 3));
+  }
+
   return (
     <section
       id="projects"
@@ -19,71 +26,86 @@ export const Projects = () => {
           description="Selected projects and products I have built."
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {/* Featured */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            className="lg:col-span-2"
-          >
-            <ProjectCard
-              {...projects[0]}
-              featured
-            />
-          </motion.div>
+        <div className="space-y-8">
+          {projectGroups.map((group, groupIndex) => (
+            <div
+              key={groupIndex}
+              className="space-y-6"
+            >
+              {/* Featured + Side */}
+              <div className="grid gap-6 lg:grid-cols-3">
+                {group[0] && (
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      y: 30,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    transition={{
+                      duration: 0.5,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                    className="lg:col-span-2"
+                  >
+                    <ProjectCard
+                      {...group[0]}
+                      featured
+                    />
+                  </motion.div>
+                )}
 
-          {/* Side Project */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              delay: 0.1,
-            }}
-            viewport={{
-              once: true,
-            }}
-          >
-            <ProjectCard
-              {...projects[1]}
-            />
-          </motion.div>
+                {group[1] && (
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      y: 30,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.1,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                  >
+                    <ProjectCard {...group[1]} />
+                  </motion.div>
+                )}
+              </div>
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              delay: 0.2,
-            }}
-            viewport={{
-              once: true,
-            }}
-            className="lg:col-span-3"
-          >
-            <ProjectCard
-              {...projects[2]}
-            />
-          </motion.div>
+              {/* Wide Project */}
+              {group[2] && (
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                    y: 30,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.2,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                >
+                  <ProjectCard {...group[2]} />
+                </motion.div>
+              )}
+            </div>
+          ))}
         </div>
       </Container>
     </section>
